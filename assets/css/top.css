@@ -9,14 +9,16 @@
   --lh-lead: 42px;
   --fs-message: 14px;
   --lh-message: 26px;
-  --fs-thanks: 19.2px;
-  --lh-thanks: 34.56px;
   --radius-movie: 12px;
   /* 「その他のUI/UXの仕事」の年と説明。本文より小さい */
   --fs-year: 12px;
   --lh-year: 18px;
   --fs-note: 14px;
   --lh-note: 26px;
+  /* 似顔絵と吹き出し */
+  --fs-voice: 14px;
+  --lh-voice: 25px;
+  --size-face: 60px;
   --size-toggle: 32px;
   --size-deco: 68px;
   /* せり上がる時間。ローディング（loader.js）とスクロール（reveal.js）の RISE も、この値に合わせる */
@@ -32,11 +34,12 @@
     --lh-lead: 1.5;
     --fs-message: clamp(16px, 1.25vw, 18px);
     --lh-message: 1.7778;
-    --fs-thanks: clamp(22px, 1.889vw, 27.2px);
-    --lh-thanks: 1.8;
     --radius-movie: 16px;
     --fs-year: 13px;
     --lh-year: 20px;
+    --fs-voice: 15px;
+    --lh-voice: 28px;
+    --size-face: 80px;
     --size-toggle: 40px;
     --size-deco: 96px;
   }
@@ -209,10 +212,27 @@
 
 /* ---- 冒頭 ---- */
 .hero {
+  /* 画面の高さいっぱい。低い画面で文字が入りきらないときは、切らずに縦へ伸ばす */
+  display: flex;
+  flex-direction: column;
   max-width: 1440px;
-  height: 860px;
+  min-height: 100vh;
+  min-height: 100svh;
   margin-inline: auto;
-  padding: 241px 0 0 23px;
+  padding-left: 23px;
+}
+
+/* 文字の上と下の余白。デザインの比率（SP 265:293 / PC 373:400）で分ける */
+.hero::before,
+.hero::after {
+  content: "";
+  flex: 265 0 0;
+  min-height: 100px; /* ロゴと丸い飾りに重ならない高さ */
+}
+
+.hero::after {
+  flex: 293 0 0;
+  min-height: 40px;
 }
 
 .hero__sub {
@@ -242,8 +262,17 @@
 
 @media (min-width: 768px) {
   .hero {
-    height: clamp(680px, 66.53vw, 958px);
-    padding: clamp(236px, 23.125vw, 333px) 0 0 clamp(108px, 14.1vw, 203px);
+    padding-left: clamp(108px, 14.1vw, 203px);
+  }
+
+  .hero::before {
+    flex: 373 0 0;
+    min-height: 150px;
+  }
+
+  .hero::after {
+    flex: 400 0 0;
+    min-height: 60px;
   }
 
   .hero__sub {
@@ -496,16 +525,39 @@ a.work:focus-visible .work__image img {
   margin-top: 14px;
 }
 
-.uiux__intro {
-  display: grid;
-  align-content: start;
-  gap: 14px;
+/* 似顔絵と吹き出し */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.uiux__text {
-  color: var(--color-text-body);
-  font-size: var(--fs-note);
-  line-height: var(--lh-note);
+.voice__face {
+  flex: none;
+  width: var(--size-face);
+  height: var(--size-face);
+}
+
+.voice__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border-radius: var(--radius-image);
+  background: var(--color-tag);
+  font-size: var(--fs-voice);
+  line-height: var(--lh-voice);
+}
+
+.voice__tail {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: -11px;
+  color: var(--color-tag);
+}
+
+.voice__break {
+  display: none;
 }
 
 /* 動画。見た目はそのままで、押せる・キーボードで操作できる */
@@ -529,6 +581,10 @@ a.work:focus-visible .work__image img {
 }
 
 /* 表（アコーディオン） */
+.services {
+  margin-top: 29px;
+}
+
 .service {
   border-top: 1px solid var(--color-line);
 }
@@ -539,13 +595,11 @@ a.work:focus-visible .work__image img {
 }
 
 .service__year {
+  margin-top: 8px;
+  padding-bottom: 26px;
   color: var(--color-text-muted);
   font-size: var(--fs-year);
   line-height: var(--lh-year);
-}
-
-.service__name {
-  margin-top: 2px;
 }
 
 .service__button {
@@ -626,7 +680,6 @@ a.work:focus-visible .work__image img {
 }
 
 .service__detail {
-  padding-bottom: 26px;
   color: var(--color-text-body);
   font-size: var(--fs-note);
   line-height: var(--lh-note);
@@ -644,6 +697,13 @@ a.work:focus-visible .work__image img {
   .service__panel {
     grid-template-rows: 1fr;
     visibility: visible;
+  }
+}
+
+/* 吹き出しの改行は、デザインの幅が取れるときだけ */
+@media (min-width: 1440px) {
+  .voice__break {
+    display: inline;
   }
 }
 
@@ -672,8 +732,16 @@ a.work:focus-visible .work__image img {
     margin-top: 20px;
   }
 
-  .uiux__intro {
-    gap: 16px;
+  .voice {
+    gap: 22px;
+  }
+
+  .voice__bubble {
+    padding: 18px 24px;
+  }
+
+  .services {
+    margin-top: 28px;
   }
 
   .service__head {
@@ -685,7 +753,7 @@ a.work:focus-visible .work__image img {
     width: 16px;
   }
 
-  .service__detail {
+  .service__year {
     padding-bottom: 32px;
   }
 
@@ -885,50 +953,43 @@ a.work:focus-visible .work__image img {
 }
 
 /* ---- おわりに ---- */
-.ending {
-  padding-top: var(--space-section);
-  padding-bottom: 36px;
+/* 画面の高さいっぱいにし、Thank you. を上下の中央、コピーライトを一番下に置く */
+.ending .section__inner {
+  display: grid;
+  grid-template-rows: minmax(100px, 1fr) auto minmax(100px, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
-.ending__thanks {
-  margin-top: 24px;
+.ending__title {
+  grid-row: 2;
+  margin-left: -3px;
   color: var(--color-heading);
-  font-size: var(--fs-thanks);
+  font-size: var(--fs-hero);
   font-weight: 700;
-  line-height: var(--lh-thanks);
+  line-height: 1;
 }
 
-.ending__thanks span {
+.ending__title span {
   display: block;
 }
 
-.ending__note {
-  margin-top: 20px;
-  color: var(--color-text-sub);
-}
-
 .ending .site-footer {
-  margin-top: 116px;
+  grid-row: 3;
+  align-self: end;
+  padding-bottom: 36px;
 }
 
 @media (min-width: 768px) {
-  .ending {
-    padding-bottom: 52px;
+  .ending__title {
+    margin-left: -4px;
   }
 
-  .ending__thanks {
-    margin-top: 40px;
-  }
-
-  .ending__thanks span {
+  .ending__title span {
     display: inline;
   }
 
-  .ending__note {
-    margin-top: 24px;
-  }
-
   .ending .site-footer {
-    margin-top: 156px;
+    padding-bottom: 52px;
   }
 }
