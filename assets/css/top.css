@@ -90,7 +90,7 @@
   max-width: 1440px;
   height: 860px;
   margin-inline: auto;
-  padding: 265px 0 0 23px;
+  padding: 241px 0 0 23px;
 }
 
 .hero__sub {
@@ -121,7 +121,7 @@
 @media (min-width: 768px) {
   .hero {
     height: clamp(680px, 66.53vw, 958px);
-    padding: clamp(265px, 25.9vw, 373px) 0 0 clamp(108px, 14.1vw, 203px);
+    padding: clamp(236px, 23.125vw, 333px) 0 0 clamp(108px, 14.1vw, 203px);
   }
 
   .hero__sub {
