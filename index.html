@@ -1,389 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Portfolio</title>
-    <meta
-      name="”description”"
-      content="デザイナー吉岡怜央のポートフォリオサイトです。"
-    />
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.7.2/css/all.css"
-      integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://kit.fontawesome.com/5508f884b7.js"
-      crossorigin="anonymous"
-    ></script>
-    
-    <link rel="stylesheet" href="css/main.css" />
-    <script src="./js/lib/modernizr.custom.79639.js"></script>
-  </head>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reo Yoshioka｜UI / UX Designer</title>
+  <meta name="description" content="使う人から、考える。UI/UXデザイナー 吉岡怜央のポートフォリオサイトです。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reo Yoshioka">
+  <meta property="og:title" content="Reo Yoshioka｜UI / UX Designer">
+  <meta property="og:description" content="使う人から、考える。UI/UXデザイナー 吉岡怜央のポートフォリオサイトです。">
+  <!-- OGPだけは絶対URLでないと表示されない -->
+  <meta property="og:url" content="https://reoyweb.github.io/Yoshioka_Reo/">
+  <meta property="og:image" content="https://reoyweb.github.io/Yoshioka_Reo/assets/images/ogp/top.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/top.css">
+  <script src="assets/js/top.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="site-logo" href="#top">Reo Yoshioka</a>
+    <div class="deco" aria-hidden="true">
+      <img class="deco__ring" src="assets/images/top/ring.svg" alt="">
+      <svg class="deco__marks" viewBox="0 0 96 96" fill="none" stroke="#1a1a1a" stroke-width="1.0588">
+        <circle cx="34.588" cy="48" r="3.353"/>
+        <path d="M51 48l-6.1-3.15v6.3z"/>
+        <rect x="55.588" y="45" width="6.706" height="6.706"/>
+      </svg>
+    </div>
+  </header>
 
-  <body class="loading-active">
-    <!-- ローディング画面 -->
-    <div id="loading" class="loading">
-      <div class="loading__content">
-        <!-- ロゴラッパー：グレー背景 + 黒前景（CSS clip-path で波アニメーション） -->
-        <div class="loading__logo-wrap">
-          <!-- 背景：グレー（常時表示） -->
-          <svg class="loading__logo" width="36" height="42" viewBox="0 0 36 42" xmlns="http://www.w3.org/2000/svg">
-            <path d="M94.1902439,104 L104.258537,104 C106.365864,104 107.946336,103.529416 109,102.588235 C110.053664,101.647054 110.580488,100.117658 110.580488,98 C110.580488,95.9607741 110.053664,94.4803968 109,93.5588235 C107.946336,92.6372503 106.365864,92.1764706 104.258537,92.1764706 L94.1902439,92.1764706 L94.1902439,104 Z M85,85 L107.536585,85 C109.409765,85 111.097553,85.3039185 112.6,85.9117647 C114.102447,86.5196109 115.390239,87.3529359 116.463415,88.4117647 C117.536591,89.4705935 118.356095,90.6960715 118.921951,92.0882353 C119.487808,93.4803991 119.770732,94.9803841 119.770732,96.5882353 C119.770732,99.0588359 119.253664,101.196069 118.219512,103 C117.185361,104.803931 115.497573,106.176466 113.156098,107.117647 L113.156098,107.235294 C114.287811,107.549021 115.224387,108.029409 115.965854,108.676471 C116.707321,109.323533 117.312193,110.088231 117.780488,110.970588 C118.248783,111.852946 118.590243,112.823524 118.804878,113.882353 C119.019513,114.941182 119.165853,115.999995 119.243902,117.058824 C119.282927,117.725494 119.321951,118.509799 119.360976,119.411765 C119.4,120.31373 119.468292,121.235289 119.565854,122.176471 C119.663415,123.117652 119.819511,124.0098 120.034146,124.852941 C120.248782,125.696083 120.57073,126.411762 121,127 L111.809756,127 C111.302436,125.66666 110.990244,124.078441 110.873171,122.235294 C110.756097,120.392148 110.580489,118.627459 110.346341,116.941176 C110.034145,114.745087 109.370737,113.13726 108.356098,112.117647 C107.341458,111.098034 105.682938,110.588235 103.380488,110.588235 L94.1902439,110.588235 L94.1902439,127 L85,127 L112.6,107.235294 L85,85 Z" transform="translate(-85, -85)" fill="#d0d0d0"/>
-          </svg>
-          <!-- 前景：黒（CSS clip-path で下から波状に塗りつぶし） -->
-          <div id="logo-fill">
-            <svg class="loading__logo" width="36" height="42" viewBox="0 0 36 42" xmlns="http://www.w3.org/2000/svg">
-              <path d="M94.1902439,104 L104.258537,104 C106.365864,104 107.946336,103.529416 109,102.588235 C110.053664,101.647054 110.580488,100.117658 110.580488,98 C110.580488,95.9607741 110.053664,94.4803968 109,93.5588235 C107.946336,92.6372503 106.365864,92.1764706 104.258537,92.1764706 L94.1902439,92.1764706 L94.1902439,104 Z M85,85 L107.536585,85 C109.409765,85 111.097553,85.3039185 112.6,85.9117647 C114.102447,86.5196109 115.390239,87.3529359 116.463415,88.4117647 C117.536591,89.4705935 118.356095,90.6960715 118.921951,92.0882353 C119.487808,93.4803991 119.770732,94.9803841 119.770732,96.5882353 C119.770732,99.0588359 119.253664,101.196069 118.219512,103 C117.185361,104.803931 115.497573,106.176466 113.156098,107.117647 L113.156098,107.235294 C114.287811,107.549021 115.224387,108.029409 115.965854,108.676471 C116.707321,109.323533 117.312193,110.088231 117.780488,110.970588 C118.248783,111.852946 118.590243,112.823524 118.804878,113.882353 C119.019513,114.941182 119.165853,115.999995 119.243902,117.058824 C119.282927,117.725494 119.321951,118.509799 119.360976,119.411765 C119.4,120.31373 119.468292,121.235289 119.565854,122.176471 C119.663415,123.117652 119.819511,124.0098 120.034146,124.852941 C120.248782,125.696083 120.57073,126.411762 121,127 L111.809756,127 C111.302436,125.66666 110.990244,124.078441 110.873171,122.235294 C110.756097,120.392148 110.580489,118.627459 110.346341,116.941176 C110.034145,114.745087 109.370737,113.13726 108.356098,112.117647 C107.341458,111.098034 105.682938,110.588235 103.380488,110.588235 L94.1902439,110.588235 L94.1902439,127 L85,127 L112.6,107.235294 L85,85 Z" transform="translate(-85, -85)" fill="#1A1A1A"/>
-            </svg>
+  <main>
+    <section class="hero">
+      <p class="hero__sub">使う人から、考える。</p>
+      <h1 class="hero__title"><span>Start </span><span>with the </span><span>user.</span></h1>
+      <p class="hero__role">UI / UX Designer</p>
+    </section>
+
+    <section class="section message" aria-labelledby="message-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="message-title">Message</h2>
+        <div class="message__body">
+          <p class="message__lead">使う人の味方に。</p>
+          <div class="message__text">
+            <p>人事労務、オンライン学習、株式投資、求人など、さまざまなサービスのUI/UXデザインに携わってきました。どんなサービスでも、使う人の立場から考えます。</p>
+            <p>言われた画面をつくるだけでなく、使う人が困りそうなところや、公開したあとに問題になりそうなところに気づいたら、代案と一緒に提案しています。また、FigmaプラグインやAI用のスキルを自作して共有するなど、チーム全体が仕事をしやすくなるような工夫も大切にしています。</p>
           </div>
         </div>
-        <div class="loading__text-wrap">
-          <p class="loading__text">Reo Yoshioka</p>
-          <p class="loading__subtext">UI/UX Designer</p>
+      </div>
+    </section>
+
+    <section class="section works" id="works" aria-labelledby="works-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="works-title">Works</h2>
+        <div class="works__list">
+          <a class="work" href="works/wanmory/index.html">
+            <div class="work__image">
+              <picture>
+                <source media="(min-width: 768px)" srcset="assets/images/top/wanmory-pc.webp" width="2332" height="1320">
+                <img src="assets/images/top/wanmory-sp.webp" alt="ワンモリーのアプリアイコンと、はじめの画面、今日のごはんの画面" width="1368" height="944">
+              </picture>
+            </div>
+            <h3 class="work__name">ワンモリー</h3>
+            <p class="work__role">企画 / 情報設計 / デザインシステム / UXライティング</p>
+          </a>
+
+          <div class="uiux">
+            <div class="uiux__intro">
+              <h3 class="works__subtitle">その他のUI/UXの仕事</h3>
+              <div class="movie" data-movie role="button" tabindex="0" aria-pressed="false" aria-label="業務システムの画面を描いたイラストの動画を再生">
+                <video src="assets/video/business-system.mp4" poster="assets/images/top/business-system.webp" width="1118" height="660" muted loop playsinline preload="none" tabindex="-1"></video>
+              </div>
+              <div class="uiux__text">
+                <p>改善の提案から、ワイヤーフレーム、デザインまで、業務システムの画面を担当。立場ごとの権限、項目の多い入力フォーム、申請や承認の流れなど、複雑な設計も可能です。</p>
+                <p>デザインシステムの構築やコーディングの経験もあるため、実装を考慮した画面設計ができます。既存の画面への影響や実装上の懸念点などは早めに共有し、PdMやエンジニアと相談しながら仕様やデザインを詰めていくようにしています。</p>
+                <p>ボタンやエラー文などの言葉を考える、UXライティングも提案可能です。</p>
+              </div>
+            </div>
+            <ul class="services">
+                <li class="service">
+                  <img class="service__icon" src="assets/images/top/icon-hr.svg" alt="" width="64" height="64" loading="lazy">
+                  <div class="service__body">
+                    <h4 class="service__name">人事労務の業務システム</h4>
+                    <p class="service__role">情報設計 / デザインシステム / UXライティング</p>
+                  </div>
+                  <p class="service__year">2026</p>
+                </li>
+                <li class="service">
+                  <img class="service__icon" src="assets/images/top/icon-learning.svg" alt="" width="64" height="64" loading="lazy">
+                  <div class="service__body">
+                    <h4 class="service__name">オンライン学習サービス</h4>
+                    <p class="service__role">企画・提案 / デザイン / 実装</p>
+                  </div>
+                  <p class="service__year">2025 – 2026</p>
+                </li>
+                <li class="service">
+                  <img class="service__icon" src="assets/images/top/icon-stock.svg" alt="" width="64" height="64" loading="lazy">
+                  <div class="service__body">
+                    <h4 class="service__name">株式投資サービス</h4>
+                    <p class="service__role">デザイン / デザインシステム / 実装</p>
+                  </div>
+                  <p class="service__year">2023 – 2025</p>
+                </li>
+                <li class="service">
+                  <img class="service__icon" src="assets/images/top/icon-recruit.svg" alt="" width="64" height="64" loading="lazy">
+                  <div class="service__body">
+                    <h4 class="service__name">ITエンジニアの求人サービスと、企業の採用管理画面</h4>
+                    <p class="service__role">企画・提案 / 情報設計 / デザインシステム</p>
+                  </div>
+                  <p class="service__year">2021 – 2024</p>
+                </li>
+            </ul>
+          </div>
+
+          <div class="web">
+            <h3 class="works__subtitle">Webデザインの仕事</h3>
+            <div class="web__list">
+              <div class="work">
+                <div class="work__image"><img src="assets/images/top/dc.webp" alt="DC株式会社のWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
+                <h4 class="work__name">DC株式会社</h4>
+                <p class="work__role">ディレクション / 情報設計 / デザイン</p>
+              </div>
+              <div class="work">
+                <div class="work__image"><img src="assets/images/top/salon-plage.webp" alt="Salon PlageのWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
+                <h4 class="work__name">Salon Plage</h4>
+                <p class="work__role">ディレクション / デザイン / 実装</p>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section profile" aria-labelledby="profile-title">
+      <div class="section__inner">
+        <h2 class="section__title" id="profile-title">Profile</h2>
+        <div class="profile__body">
+          <div>
+            <div class="person">
+              <img class="person__photo" src="assets/images/top/reo.webp" alt="吉岡怜央の写真" width="160" height="160" loading="lazy">
+              <div>
+                <p class="person__name">吉岡 怜央</p>
+                <p class="person__role">UI/UXデザイナー</p>
+              </div>
+            </div>
+            <div class="dogs">
+              <div class="person dog">
+                <img class="person__photo" src="assets/images/top/koma.webp" alt="愛犬の狛の写真" width="160" height="160" loading="lazy">
+                <p class="dog__bubble">会議でたまに見切れてる</p>
+                <div>
+                  <p class="person__name">狛（こま）</p>
+                  <p class="person__role">ワンモリー モデル</p>
+                </div>
+              </div>
+              <div class="person dog">
+                <img class="person__photo" src="assets/images/top/tsuna.webp" alt="愛犬の綱の写真" width="160" height="160" loading="lazy">
+                <p class="dog__bubble">ふたりでコマツナ</p>
+                <div>
+                  <p class="person__name">綱（つな）</p>
+                  <p class="person__role">ワンワン担当</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="profile__text">
+              <p>デザインの仕事を始めて、約10年。Webマーケティング会社で働いたあと、カナダのデザイン専門学校に1年留学し、帰国後はフリーランスとして活動しています。</p>
+              <p>Webデザインから始めて、いまはUI/UXが中心です。情報の整理からワイヤーフレーム、UIデザイン、デザインシステムまで担当しています。</p>
+            </div>
+            <div class="skills">
+              <div class="skill">
+                <h3 class="skill__name">デザイン</h3>
+                <ul class="skill__tags">
+                  <li>Figma</li>
+                  <li>Photoshop</li>
+                  <li>Illustrator</li>
+                  <li>XD</li>
+                </ul>
+              </div>
+              <div class="skill">
+                <h3 class="skill__name">コーディング</h3>
+                <ul class="skill__tags">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                  <li>jQuery</li>
+                  <li>Sass</li>
+                  <li>WordPress</li>
+                </ul>
+              </div>
+              <div class="skill">
+                <h3 class="skill__name">AI</h3>
+                <ul class="skill__tags">
+                  <li>Claude</li>
+                  <li>Claude Code</li>
+                  <li>ChatGPT</li>
+                  <li>Gemini</li>
+                  <li>NotebookLM</li>
+                  <li>Figma Make</li>
+                  <li>Figma MCP</li>
+                  <li>Chrome MCP</li>
+                </ul>
+              </div>
+              <div class="skill skill--hobby">
+                <h3 class="skill__name">趣味</h3>
+                <ul class="skill__tags">
+                  <li>登山</li>
+                  <li>スノーボード</li>
+                  <li>旅行</li>
+                  <li>ドライブ</li>
+                  <li>キャンプ</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section ending">
+    <div class="section__inner">
+      <h2 class="section__title">Thank you</h2>
+      <p class="ending__thanks"><span>最後まで見ていただき、</span><span>ありがとうございました。</span></p>
+      <p class="ending__note">掲載しているのは、これまでの仕事の一部です。</p>
+      <div class="site-footer">
+        <p class="site-footer__copy">©Reo Yoshioka 2026</p>
+        <a class="site-footer__github" href="https://github.com/reoyweb" target="_blank" rel="noopener"><img src="assets/images/common/github.svg" alt="GitHub（新しいタブで開きます）" width="24" height="24"></a>
       </div>
     </div>
-
-    <header>
-      <div class="logo">
-        <a href="index.html"><img src="./images/logo.svg" alt="R"/></a>
-      </div>
-      <nav class="navbar">
-        <div class="burger">
-          <a><span class="burger__icon"></span>About Me</a>
-        </div>
-        <div id="nav">
-          <img src="./images/logo.svg" class="menu__logo" />
-          <div class="navleft">
-            <img src="./images/menu1.JPG" />
-          </div>
-          <div class="navright">
-            <dl class="nav__profile">
-              <dt>名前</dt>
-              <dd>吉岡 怜央</dd>
-              <dt>年齢</dt>
-              <dd>38歳 - 1988.03.28</dd>
-              <dt>国籍</dt>
-              <dd>日本</dd>
-              <dt>デザイン</dt>
-              <dd class="nav__tags">
-                <span class="nav__tag">Figma</span>
-                <span class="nav__tag">Photoshop</span>
-                <span class="nav__tag">Illustrator</span>
-                <span class="nav__tag">XD</span>
-              </dd>
-              <dt>コーディング</dt>
-              <dd class="nav__tags">
-                <span class="nav__tag">HTML5</span>
-                <span class="nav__tag">CSS3</span>
-                <span class="nav__tag">jQuery</span>
-                <span class="nav__tag">SASS</span>
-                <span class="nav__tag">WordPress</span>
-              </dd>
-              <dt>AIコーディング</dt>
-              <dd class="nav__tags">
-                <span class="nav__tag">Claude</span>
-              </dd>
-              <dt>MCP</dt>
-              <dd class="nav__tags">
-                <span class="nav__tag">Figma MCP</span>
-                <span class="nav__tag">Chrome MCP</span>
-              </dd>
-              <dt>AIツール</dt>
-              <dd class="nav__tags">
-                <span class="nav__tag">ChatGPT</span>
-                <span class="nav__tag">Gemini</span>
-                <span class="nav__tag">NotebookLM</span>
-              </dd>
-            </dl>
-            <div class="nav__bio">
-              <p class="nav__text">
-                ウェブデザイナーとして約10年の実務経験。日本で2年間勤務後、カナダのデザイン専門学校に留学。帰国後はフリーランスとして活動中。
-                Figma・XDでのUI/UXデザインから、HTML/CSS/jQueryによるフロントエンド実装まで一貫して対応可能。
-                最近はClaudeやMCPなどのAIツールを活用し、効率的な制作フローを構築しています。
-                「使いやすさ」と「伝わりやすさ」を重視したデザインを提供します。
-              </p>
-              <p class="nav__text nav__text--en">
-                10 years of experience as a web designer. After working 2 years in Japan, studied at a design school in Canada.
-                Currently working as a freelancer. Capable of end-to-end delivery from UI/UX design in Figma/XD to frontend development with HTML/CSS/jQuery.
-                Leveraging AI tools like Claude and MCP for efficient workflows. Focused on usability and clear communication in design.
-              </p>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
-    <div class="hero">
-      <h1 class="heroImageBox">
-        <img
-          src="./images/title.svg"
-          alt="Design create my life"
-          class="heroImage"
-          data-parallax
-        />
-      </h1>
-      <div class="scroll-indicator">
-        <span class="scroll-indicator__text">Scroll</span>
-        <span class="scroll-indicator__line"></span>
-      </div>
-    </div>
-
-    <main class="contentOuter">
-      <!-- UI/UX Design セクション（非表示）
-      <section class="introduce">
-        <div class="introduce__marquee">
-          <span>This is my works. </span>
-        </div>
-        <div class="content">
-          <div class="title">
-            <h2 class="sectionTitle">UI/UX Design</h2>
-          </div>
-        </div>
-      </section>
-
-      <section class="uiux">
-        <a href="https://embed.figma.com/proto/CeQO3w3hrm0W9VJNsiuAX4/UIUX%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E8%B3%87%E6%96%99?page-id=0%3A1&node-id=22-13&viewport=405%2C294%2C0.15&scaling=min-zoom&content-scaling=fixed&embed-host=share" target="_blank" class="uiux__link">
-          <img src="./images/uiux-thumbnail.jpg" alt="UI/UX Design" class="uiux__image">
-        </a>
-      </section>
-      -->
-
-      <section class="introduce introduce--webdesign">
-        <div class="content">
-          <div class="title">
-            <h2 class="sectionTitle">Web design</h2>
-          </div>
-        </div>
-      </section>
-
-      <section class="work">
-        <div class="work__main">
-          <a href="https://dccc.co.jp/" target="_blank" class="work__main__detail">
-            <img src="./images/site01.png" alt="">
-            <h2 class="work__main__ttl">DC株式会社</h2>
-          </a>
-        </div>
-        <div class="work__main">
-          <a href="https://salonplage.com/" target="_blank" class="work__main__detail">
-            <img src="./images/site02.png" alt="">
-            <h2 class="work__main__ttl">Salon Plage</h2>
-          </a>
-        </div>
-        <div class="work__main">
-          <a href="https://macrobase.jp/" target="_blank" class="work__main__detail">
-            <img src="./images/site05.png" alt="">
-            <h2 class="work__main__ttl">Macrobase</h2>
-          </a>
-        </div>
-        <div class="work__main">
-          <a href="https://reoyweb.github.io/MikeSmooth/" target="_blank" class="work__main__detail">
-            <img src="./images/site03.png" alt="">
-            <h2 class="work__main__ttl">Mike Smooth</h2>
-          </a>
-        </div>
-      </section>
-
-
-      <section class="banner">
-        <div class="content">
-          <div class="title">
-            <h2 class="sectionTitle">Images</h2>
-          </div>
-        </div>
-      </section>
-
-      <section class="bannerBox">
-        <div class="bannerBox__track">
-          <img src="./images/banner01.jpg" alt="">
-          <img src="./images/banner02.jpg" alt="">
-          <img src="./images/banner03.png" alt="">
-          <img src="./images/banner04.jpg" alt="">
-          <img src="./images/banner05.png" alt="">
-          <img src="./images/banner06.png" alt="">
-          <img src="./images/banner01.jpg" alt="">
-          <img src="./images/banner02.jpg" alt="">
-          <img src="./images/banner03.png" alt="">
-          <img src="./images/banner04.jpg" alt="">
-          <img src="./images/banner05.png" alt="">
-          <img src="./images/banner06.png" alt="">
-        </div>
-      </section>
-
-
-      <section class="photo">
-        <div class="photoinner cf">
-          <h2 class="sectionTitle photoinner__title">Photo</h2>
-        </div>
-      </section>
-      <img src="./images/life.jpg" alt="">
-      <div class="container demo-2">
-        <div id="slider" class="sl-slider-wrapper">
-          <div class="sl-slider">
-            <div
-              class="sl-slide"
-              data-orientation="horizontal"
-              data-slice1-rotation="-25"
-              data-slice2-rotation="-25"
-              data-slice1-scale="2"
-              data-slice2-scale="2"
-            >
-              <div class="sl-slide-inner">
-                <div class="bg-img bg-img-1"></div>
-              </div>
-            </div>
-
-            <div
-              class="sl-slide"
-              data-orientation="vertical"
-              data-slice1-rotation="10"
-              data-slice2-rotation="-15"
-              data-slice1-scale="1.5"
-              data-slice2-scale="1.5"
-            >
-              <div class="sl-slide-inner">
-                <div class="bg-img bg-img-2"></div>
-              </div>
-            </div>
-
-            <div
-              class="sl-slide"
-              data-orientation="horizontal"
-              data-slice1-rotation="3"
-              data-slice2-rotation="3"
-              data-slice1-scale="2"
-              data-slice2-scale="1"
-            >
-              <div class="sl-slide-inner">
-                <div class="bg-img bg-img-3"></div>
-              </div>
-            </div>
-
-            <div
-              class="sl-slide"
-              data-orientation="vertical"
-              data-slice1-rotation="-5"
-              data-slice2-rotation="25"
-              data-slice1-scale="2"
-              data-slice2-scale="1"
-            >
-              <div class="sl-slide-inner">
-                <div class="bg-img bg-img-4"></div>
-              </div>
-            </div>
-
-            <div
-              class="sl-slide"
-              data-orientation="horizontal"
-              data-slice1-rotation="-5"
-              data-slice2-rotation="10"
-              data-slice1-scale="2"
-              data-slice2-scale="1"
-            >
-              <div class="sl-slide-inner">
-                <div class="bg-img bg-img-5"></div>
-              </div>
-            </div>
-          </div>
-          <!-- /sl-slider -->
-
-          <nav id="nav-dots" class="nav-dots">
-            <span class="nav-dot-current"></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </nav>
-        </div>
-        <!-- /slider-wrapper -->
-        <p class="slide__text1">Reo Yoshioka Photo works</p>
-        <p class="slide__text2">Nature is always beautiful</p>
-      </div>
-    </main>
-
-    <footer class="footer" id="footer">
-      <h2 class="sectionTitle areaB">Contact</h2>
-      <!-- <p class="areaD">&copy;Reo Yoshioka 2026</p> -->
-      <div class="areaE">
-        <p>Thank you for coming to my portforio website.<br>If you are interested, please don’t hesitate to contact me.</p>
-      </div>
-      <div class="github areaG">
-        <a
-          title="instagram"
-          href="https://github.com/ReoYweb/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="./images/github-icon.svg" alt="Github" />
-        </a>
-      </div>
-      <div class="social areaH">
-        <p>
-          &copy;Reo Yoshioka 2026
-        </p>
-      </div>
-
-    </footer>
-
-    <script
-      src="https://code.jquery.com/jquery-3.3.1.min.js"
-      integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
-      crossorigin="anonymous"
-    ></script>
-    <!-- GSAP ライブラリ -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <!-- Lenis スムーススクロール -->
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-
-    <script src="./js/lib/jquery.ba-cond.min.js"></script>
-    <script src="./js/lib/jquery.slitslider.js"></script>
-    <!-- <script src="./js/jquery.easeScroll.js"></script> -->
-    <script src="./js/common.js"></script>
-    <script src="./js/parallax.js"></script>
-    <script type="text/javascript">
-      $(function() {
-        var Page = (function() {
-          var $nav = $('#nav-dots > span'),
-            slitslider = $('#slider').slitslider({
-              onBeforeChange: function(slide, pos) {
-                $nav.removeClass('nav-dot-current');
-                $nav.eq(pos).addClass('nav-dot-current');
-              }
-            }),
-            init = function() {
-              initEvents();
-            },
-            initEvents = function() {
-              $nav.each(function(i) {
-                $(this).on('click', function(event) {
-                  var $dot = $(this);
-
-                  if (!slitslider.isActive()) {
-                    $nav.removeClass('nav-dot-current');
-                    $dot.addClass('nav-dot-current');
-                  }
-
-                  slitslider.jump(i + 1);
-                  return false;
-                });
-              });
-            };
-
-          return { init: init };
-        })();
-
-        Page.init();
-      });
-    </script>
-    <script>
-      $('.burger').on('click', function() {
-        $(this).toggleClass('is-active');
-        $('#nav').toggleClass('is-active');
-      });
-    </script>
-  </body>
+  </footer>
+</body>
 </html>
