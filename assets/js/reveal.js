@@ -1,6 +1,6 @@
 // スクロールして見える位置に来たものを、FVと同じ速さでせり上げる（1回だけ）
-// data-reveal="rise": 見出しと画像。下の線からせり上がる
-// data-reveal="up":   文章や一覧。少し下から、ふわっと上がる
+// data-reveal="rise": 見出し。下の線からせり上がる
+// data-reveal="up":   画像・文章・一覧。少しだけ下から、ふわっと上がる
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("will-reveal")) return;
@@ -16,7 +16,7 @@
       { transform: "none", clipPath: "inset(-0.2em)" },
     ],
     up: [
-      { transform: "translateY(32px)", opacity: 0 },
+      { transform: "translateY(16px)", opacity: 0 },
       { transform: "none", opacity: 1 },
     ],
   };
