@@ -144,6 +144,55 @@
   }
 }
 
+/* FVのコピーの動き。開いたときに1回だけ、1語ずつ下からせり上がる */
+/* 「視差効果を減らす」の設定では base.css で止まり、最初から表示される */
+.hero__title .word {
+  display: inline-block;
+  overflow: hidden;
+  /* 文字の端が切れないように広げた分を、マイナスの余白で戻す */
+  margin: -0.12em -0.06em;
+  padding: 0.12em 0.06em;
+  vertical-align: top;
+}
+
+.hero__title .word__in {
+  display: inline-block;
+  animation: word-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.25s) both;
+}
+
+.hero__title span:nth-child(2) > .word:nth-child(1) .word__in {
+  --delay: 0.37s;
+}
+
+.hero__title span:nth-child(2) > .word:nth-child(2) .word__in {
+  --delay: 0.49s;
+}
+
+.hero__title span:nth-child(3) > .word .word__in {
+  --delay: 0.61s;
+}
+
+.hero__sub,
+.hero__role {
+  animation: hero-fade 0.7s ease-out both;
+}
+
+.hero__role {
+  animation-delay: 0.95s;
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---- Message ---- */
 .message {
   padding-bottom: var(--space-section);
