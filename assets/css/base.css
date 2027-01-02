@@ -56,6 +56,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* 読み込み直後は一瞬で移動し、そのあとのページ内リンクだけなめらかに動かす */
+html.is-loaded {
   scroll-behavior: smooth;
 }
 
@@ -67,6 +71,7 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-kerning: auto;
+  line-break: strict;
 }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
@@ -161,7 +166,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html.is-loaded {
     scroll-behavior: auto;
   }
 

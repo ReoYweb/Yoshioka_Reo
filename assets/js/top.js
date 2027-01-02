@@ -1,3 +1,8 @@
+// 読み込みが終わってから、ページ内リンクをなめらかに動かす
+window.addEventListener("load", () => {
+  setTimeout(() => document.documentElement.classList.add("is-loaded"), 300);
+});
+
 // 「その他のUI/UXの仕事」の動画
 // マウスが使える端末: 乗せている間だけ再生 / タッチ端末: タップで再生と停止
 // キーボード: Enter・スペースで再生と停止

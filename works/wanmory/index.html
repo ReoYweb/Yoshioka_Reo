@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ワンモリー｜Reo Yoshioka</title>
+  <meta name="description" content="食材を押すだけで、犬の手作りごはんを残せる記録アプリ「ワンモリー」の事例です。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Reo Yoshioka">
+  <meta property="og:title" content="ワンモリー｜Reo Yoshioka">
+  <meta property="og:description" content="食材を押すだけで、犬の手作りごはんを残せる記録アプリ「ワンモリー」の事例です。">
+  <!-- OGPだけは絶対URLでないと表示されない -->
+  <meta property="og:url" content="https://reoyweb.github.io/Yoshioka_Reo/works/wanmory/">
+  <meta property="og:image" content="https://reoyweb.github.io/Yoshioka_Reo/assets/images/ogp/wanmory.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/wanmory.css">
+  <script src="../../assets/js/wanmory.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../../index.html">Reo Yoshioka</a>
+    <a class="back" href="../../index.html#works">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#1a1a1a" stroke-width="1.4" aria-hidden="true"><path d="M13 8H3M3 8l4-4M3 8l4 4"/></svg>
+      <span>戻る</span>
+    </a>
+  </header>
+
+  <main class="case">
+    <h1 class="case__title">ワンモリー</h1>
+    <dl class="case__info">
+      <div><dt>概要</dt><dd>食材を押すだけで、犬の手作りごはんを残せる記録アプリです。</dd></div>
+      <div><dt>時期</dt><dd>2026年12月〜</dd></div>
+    </dl>
+    <picture class="case__visual">
+      <source media="(min-width: 768px)" srcset="../../assets/images/wanmory/kv-pc.webp" width="2080" height="1435">
+      <img src="../../assets/images/wanmory/kv-sp.webp" alt="ワンモリーのアプリアイコンと、起動画面、今日のごはんの画面" width="1368" height="944">
+    </picture>
+    <dl class="case__info case__info--after">
+      <div><dt>担当</dt><dd>企画 / 情報設計 / デザインシステム / UXライティング</dd></div>
+      <div><dt>ツール</dt><dd>Figma、Claude</dd></div>
+    </dl>
+
+    <div class="case__body">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc__title" id="toc-title">目次</p>
+        <ul>
+          <li><a href="#overview">アプリの概要</a></li>
+          <li><a href="#background">アプリ作成のきっかけ</a></li>
+          <li><a href="#problem">課題</a></li>
+          <li><a href="#research">市場調査</a></li>
+          <li><a href="#requirements">要件の整理</a></li>
+          <li><a href="#guideline">デザインガイドライン</a></li>
+          <li><a href="#features">主な機能</a></li>
+          <li><a href="#next">これから</a></li>
+        </ul>
+      </nav>
+
+      <article class="article">
+        <section class="chapter" id="overview" aria-labelledby="overview-title">
+          <h2 class="chapter__title" id="overview-title">アプリの概要</h2>
+          <h3 class="chapter__lead">愛犬の手作りごはんを、家族で記録</h3>
+          <p>ワンモリーは、愛犬のごはんに使った食材を家族で共有できるアプリです。朝か夜を選び、食材をタップするだけで記録できます。</p>
+          <div class="fig fig--flow">
+            <div class="fig__stage">
+              <ol class="flow">
+                <li class="flow__item">
+                  <img class="flow__scene" src="../../assets/images/wanmory/scene-select.webp" alt="" width="368" height="288" loading="lazy">
+                  <span class="flow__num">1</span>
+                  <p class="flow__title">食材を選ぶ</p>
+                  <p class="flow__note">使った食材をタップ。</p>
+                </li>
+                <li class="flow__item">
+                  <img class="flow__scene" src="../../assets/images/wanmory/scene-review.webp" alt="" width="368" height="288" loading="lazy">
+                  <span class="flow__num">2</span>
+                  <p class="flow__title">記録を振り返る</p>
+                  <p class="flow__note">朝と夜の食材を確認。</p>
+                </li>
+                <li class="flow__item">
+                  <div class="flow__scene share">
+                    <img class="at share__p1" src="../../assets/images/wanmory/person.svg" alt="" width="40" height="40" loading="lazy">
+                    <img class="at share__p2" src="../../assets/images/wanmory/person.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="at chip share__c1">朝</span>
+                    <span class="at chip chip--dark share__c2">夜</span>
+                    <img class="at share__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+                  </div>
+                  <span class="flow__num">3</span>
+                  <p class="flow__title">家族で共有する</p>
+                  <p class="flow__note">家族も同じ記録を確認。</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="background" aria-labelledby="background-title">
+          <h2 class="chapter__title" id="background-title">アプリ作成のきっかけ</h2>
+          <h3 class="chapter__lead">愛犬の血液検査をきっかけに</h3>
+          <p>愛犬の狛（こま）は、避妊手術前の血液検査で肝臓の数値に異常が見つかりました。獣医師に勧められたフードやサプリメント、薬を試しても、数値は悪化する一方でした。そんなとき、SNSで「手作りごはんに変えたら数値がよくなった」という飼い主の投稿を見かけました。</p>
+          <div class="fig fig--journey fig--journey-4">
+            <div class="fig__stage">
+              <ol class="journey">
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-koma.webp" alt="愛犬の狛" width="208" height="208" loading="lazy"><span>血液検査で<br class="br-pc">引っかかる</span></li>
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-food.webp" alt="" width="208" height="208" loading="lazy"><span>フードや薬を<br class="br-pc">試す</span></li>
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-sns.webp" alt="" width="208" height="208" loading="lazy"><span>SNSで投稿を<br class="br-pc">見かける</span></li>
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-bowl.webp" alt="" width="208" height="208" loading="lazy"><span>手作りごはんを<br class="br-pc">始める</span></li>
+              </ol>
+            </div>
+          </div>
+          <p>「うちでもやってみよう」と、家族で手作りごはんを始めました。続けるうちに、家族で交代して作るからこその悩みが出てきました。</p>
+        </section>
+
+        <section class="chapter" id="problem" aria-labelledby="problem-title">
+          <h2 class="chapter__title" id="problem-title">課題</h2>
+          <h3 class="chapter__lead">「昨日の夜、何あげた？」</h3>
+          <p>わが家では、朝と夜でごはんを作る人が違います。朝の支度をしながら、昨夜のごはんに何を入れたのか、家族に聞かないとわかりません。同じ食材が続いていないか、入れ忘れはないかが気になりました。</p>
+          <div class="fig fig--trouble">
+            <div class="fig__stage">
+              <div class="at trouble__card trouble__card--am">
+                <span class="at chip trouble__chip">朝</span>
+                <p class="at trouble__who">自分が作る</p>
+                <img class="at trouble__person" src="../../assets/images/wanmory/person.svg" alt="" width="40" height="40" loading="lazy">
+                <img class="at trouble__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+              </div>
+              <div class="at trouble__card trouble__card--pm">
+                <span class="at chip chip--dark trouble__chip">夜</span>
+                <p class="at trouble__who">家族が作る</p>
+                <img class="at trouble__person" src="../../assets/images/wanmory/person.svg" alt="" width="40" height="40" loading="lazy">
+                <img class="at trouble__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+                <span class="at trouble__q">?</span>
+              </div>
+              <p class="at trouble__voice">昨日の夜、何あげた？</p>
+            </div>
+          </div>
+          <p>まずは家族用のWebアプリを作りました。お互いに使った食材を確認できるようになり、毎回聞く手間が減りました。獣医師や栄養学を学んだ方に相談するときも、記録を見せながら話せるようになりました。</p>
+          <p>その後、狛と同じ検査項目で異常が見つかる犬が多いと知りました。わが家のように急に手作りごはんを始めた家族にも使ってほしい。そう思い、スマホアプリとして作り直すことにしました。</p>
+          <div class="fig fig--journey fig--journey-3">
+            <div class="fig__stage">
+              <ol class="journey">
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-web.webp" alt="" width="208" height="208" loading="lazy"><span>家族用の<br class="br-pc">Webアプリを作る</span></li>
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-dogs.webp" alt="" width="208" height="208" loading="lazy"><span>同じことで困る<br>家族がいると知る</span></li>
+                <li class="journey__item"><img src="../../assets/images/wanmory/step-app.webp" alt="" width="208" height="208" loading="lazy"><span>スマホアプリを<br class="br-pc">設計する</span></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="research" aria-labelledby="research-title">
+          <h2 class="chapter__title" id="research-title">市場調査</h2>
+          <h3 class="chapter__lead">食材を家族で記録できるアプリはある？</h3>
+          <p>手作りごはんの栄養を計算するアプリと、ペットの体調や散歩を記録するアプリを調べました。食材の記録方法と、家族で共有できるかを比較しました。</p>
+          <table class="compare" aria-labelledby="research-title">
+            <thead>
+              <tr><td></td><th scope="col">栄養計算<br class="br-sp">アプリ</th><th scope="col">ペットの<br class="br-sp">記録アプリ</th><th scope="col">ワンモリー</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">食材ごとの記録</th><td>できる</td><td>説明になし</td><td>できる</td></tr>
+              <tr><th scope="row">量の入力</th><td>必要</td><td>—</td><td>いらない</td></tr>
+              <tr><th scope="row">栄養の過不足</th><td>わかる</td><td>—</td><td>わからない</td></tr>
+              <tr><th scope="row">家族との共有</th><td>説明になし</td><td>できる</td><td>できる</td></tr>
+            </tbody>
+          </table>
+          <p class="compare__note">2026年12月に、各アプリのストアなどの説明を読んで整理したものです。</p>
+          <p>栄養計算アプリは、食材の量を入力して栄養の過不足を調べるものが中心でした。家族で共有できたのは、体調や散歩の記録です。調べた範囲では、量を入力せずに毎日の食材を家族で記録できるアプリは見つかりませんでした。</p>
+          <div class="fig fig--map">
+            <div class="fig__stage">
+              <span class="at map__x"></span>
+              <span class="at map__y"></span>
+              <p class="at map__label map__label--top">家族で記録</p>
+              <p class="at map__label map__label--bottom">ひとりで記録</p>
+              <p class="at map__label map__label--left">体調や<br>散歩</p>
+              <p class="at map__label map__label--right">毎日の<br>食材</p>
+              <p class="at map__other map__other--pet">ペットの<br>記録アプリ</p>
+              <p class="at map__other map__other--calc">栄養計算<br>アプリ</p>
+              <div class="at map__own">
+                <img class="at map__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+                <p class="at">ワンモリー</p>
+              </div>
+              <img class="at map__koma" src="../../assets/images/wanmory/koma.svg" alt="" width="64" height="64" loading="lazy">
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="requirements" aria-labelledby="requirements-title">
+          <h2 class="chapter__title" id="requirements-title">要件の整理</h2>
+          <h3 class="chapter__lead">毎日、食材を選ぶだけで記録できるように</h3>
+          <p>似たアプリを使ってみると、機能が多く、どこから始めればいいか迷いました。そこでワンモリーの初版では、食材を選んで記録し、家族で振り返る流れを中心に、必要な機能を絞り込みました。</p>
+          <div class="fig fig--scope">
+            <div class="fig__stage">
+              <div class="at scope__card"></div>
+              <p class="at scope__heading">初版に入れた機能</p>
+              <div class="at scope__core">
+                <img class="at scope__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+                <p class="at scope__core-label">中心の機能</p>
+                <p class="at scope__core-name">食材を選んで記録</p>
+              </div>
+              <ul class="scope__in">
+                <li class="at pill">家族と共有</li>
+                <li class="at pill">犬の切り替え</li>
+                <li class="at pill">体重の記録</li>
+                <li class="at pill">偏りが見えるサマリー</li>
+                <li class="at pill">カロリーの目安</li>
+                <li class="at pill">危険な食材の注意</li>
+                <li class="at pill">前回と同じ食材を選ぶ</li>
+              </ul>
+              <p class="at scope__heading scope__heading--out">初版には入れなかった機能</p>
+              <ul class="at scope__out">
+                <li class="pill pill--out">グラムの入力</li>
+                <li class="pill pill--out">レシピの公開</li>
+                <li class="pill pill--out">通知</li>
+              </ul>
+            </div>
+          </div>
+          <p>わが家では、肉の量だけを決め、ほかの食材は目分量で調整しています。毎日すべての食材を量るのは負担が大きく、記録が続きにくいと考えました。手作りごはんの本の著者による発信も参考に、どこまで詳しく残すかを検討し、グラム数の入力は省きました。</p>
+          <p>レシピの公開も見送りました。犬によって体質や健康状態が異なり、持病のある犬のために作ったごはんが、ほかの犬にも合うとは限らないからです。</p>
+          <h4 class="chapter__sub">朝ごはんと夜ごはんを直接選ぶ</h4>
+          <p>最初の案では「夜ごはんを記録」という大きなボタンを置いていました。飼い主がまず思い浮かべるのは、記録する操作よりも「今夜のごはん」だと考えました。</p>
+          <div class="fig fig--change">
+            <div class="fig__stage">
+              <p class="at change__label change__label--before"><span>Before</span>記録ボタンをタップ</p>
+              <div class="at change__panel change__panel--before">
+                <img class="at change__koma" src="../../assets/images/wanmory/koma.svg" alt="" width="64" height="64" loading="lazy">
+                <p class="at change__button">夜ごはんを記録</p>
+                <img class="at change__hand" src="../../assets/images/wanmory/hand.svg" alt="" width="34" height="38" loading="lazy">
+              </div>
+              <svg class="at change__arrow" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <p class="at change__label change__label--after"><span>After</span>ごはんをタップ</p>
+              <div class="at change__panel change__panel--after">
+                <img class="at change__paw change__paw--am" src="../../assets/images/wanmory/paw.svg" alt="" width="96" height="67" loading="lazy">
+                <p class="at change__meal change__meal--am">朝ごはん</p>
+                <img class="at change__paw change__paw--pm" src="../../assets/images/wanmory/paw.svg" alt="" width="96" height="67" loading="lazy">
+                <p class="at change__meal change__meal--pm">夜ごはん</p>
+                <img class="at change__koma" src="../../assets/images/wanmory/koma.svg" alt="" width="64" height="64" loading="lazy">
+                <img class="at change__hand" src="../../assets/images/wanmory/hand.svg" alt="" width="34" height="38" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <p>そこで、朝ごはんと夜ごはんを画面に並べ、記録したい食事を直接タップできるようにしました。先に対象を選び、次に操作するOOUI（オブジェクト指向UI）の考え方を取り入れています。</p>
+        </section>
+
+        <section class="chapter" id="guideline" aria-labelledby="guideline-title">
+          <h2 class="chapter__title" id="guideline-title">デザインガイドライン</h2>
+          <h3 class="chapter__lead">人とAIが同じ基準で画面を作れるように</h3>
+          <p>画面を作り始める前に、色や余白、コンポーネントの使い方をガイドラインにまとめました。AIに制作を頼むときも、指示の解釈によって画面ごとに見た目が変わるのを防ぐためです。</p>
+          <p>色や余白には用途がわかる名前を付け、コンポーネントは一か所で管理しています。判断に迷いやすい場面には、適切な例と避けたい例を並べ、選び方の基準も書き添えました。</p>
+          <p>完成した画面をガイドラインと照らし合わせ、ルールから外れた箇所を修正しました。</p>
+          <img class="guide__image" src="../../assets/images/wanmory/guideline.webp" alt="色、余白、コンポーネントなどのデザインガイドラインのページを並べた一覧" width="1280" height="952" loading="lazy">
+          <table class="guide" aria-labelledby="guideline-title">
+            <thead>
+              <tr><th scope="col">項目</th><th scope="col">決めていること</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">プリミティブカラー</th><td>元の色の一覧</td></tr>
+              <tr><th scope="row">セマンティックカラー</th><td>役割の色。画面で使うのはこちら</td></tr>
+              <tr><th scope="row">タイポグラフィ</th><td>文字の大きさと、行の高さ</td></tr>
+              <tr><th scope="row">余白</th><td>2から80までの13段</td></tr>
+              <tr><th scope="row">角の丸み</th><td>4から24までの5段と、丸いもの</td></tr>
+              <tr><th scope="row">アイコン</th><td>大きさと、タップできる広さ</td></tr>
+              <tr><th scope="row">イラスト</th><td>犬、食材、器の絵のきまり</td></tr>
+              <tr><th scope="row">コンポーネント</th><td>ボタンやカレンダーなど、33の部品</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="chapter" id="features" aria-labelledby="features-title">
+          <h2 class="chapter__title" id="features-title">主な機能</h2>
+          <h3 class="chapter__lead">愛犬の登録から、食材の振り返りまで</h3>
+          <div class="feature">
+          <h4 class="feature__title">登録　顔の形と毛色で愛犬を選ぶ</h4>
+          <p>愛犬と同じ毛色のグッズを選ぶ飼い主を見て、アプリでも「これ、うちの子だ」と思える瞬間を作りたいと考えました。登録画面では、犬種名を表示せず、顔の形と毛色を見ながら似ているイラストを選べます。リリース後は、要望に応じて選べるイラストを増やす予定です。</p>
+          <p>イラストを選ぶと、犬が器の中にちょこんと座ります。名前を入力すると、器にもその名前が入ります。登録するうちに、愛犬専用の器ができあがる仕掛けです。</p>
+          <div class="screens" data-screens aria-label="登録の画面">
+            <ul class="screens__list">
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/register-1.webp" alt="空の器の下に、犬のイラストが並ぶ画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">似ている子を選ぶ</p>
+                <p class="screens__note">迷ったら「あとで選ぶ」もできる</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/register-2.webp" alt="器に座った犬の下に、毛色の違うイラストが並ぶ画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">色を選ぶ</p>
+                <p class="screens__note">タップすると、器の中の犬の色が変わる</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/register-3.webp" alt="入力した名前が器に書かれている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">名前を入れる</p>
+                <p class="screens__note">入れた名前が、器に書かれる</p>
+              </li>
+            </ul>
+          </div>
+          </div>
+          <div class="feature">
+          <h4 class="feature__title">食材選択　タップした食材が器に並ぶ</h4>
+          <p>わが家のごはんは、日によって少しずつ食材が変わります。そこで、よく使う食材を先に並べ、その日に使ったものをすぐ選べるようにしました。タップするたびに器に食材が加わり、選んだものをひと目で確認できます。</p>
+          <div class="screens" data-screens aria-label="食材選択の画面">
+            <ul class="screens__list">
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/select-1.webp" alt="朝ごはんと夜ごはんの肉球が並ぶ、今日のごはんの画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">ごはんを選ぶ</p>
+                <p class="screens__note">朝か夜の肉球をタップ</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/select-2.webp" alt="選んだ食材が器に盛られ、食材のボタンが並ぶ画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">食材を選ぶ</p>
+                <p class="screens__note">何を入れたかは、器と品数でわかる</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/select-3.webp" alt="朝と夜の器と、今日の食材の一覧が出ている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">記録される</p>
+                <p class="screens__note">だれが記録しても、家族みんなの画面に出る</p>
+              </li>
+            </ul>
+          </div>
+          <p>登録した犬のアイコンは、あとから写真に変更できます。写真に変えても、画面中央のイラストはそのままです。ごはんの記録を終えると、犬がうれしそうに跳ねます。毎日の記録に、ちょっとした楽しみを添えました。</p>
+          <div class="fig fig--happy">
+            <div class="fig__stage">
+              <div class="at happy__panel"></div>
+              <img class="at happy__bowl" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+              <img class="at happy__bowl happy__bowl--pm" src="../../assets/images/wanmory/bowl.svg" alt="" width="130" height="91" loading="lazy">
+              <div class="at happy__meal">
+                <p class="happy__name">朝ごはん<svg viewBox="0 0 24 24" fill="none" stroke="#595452" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></p>
+                <p class="happy__foods">ささみ、黒豆、白米<br>ほか4品</p>
+              </div>
+              <div class="at happy__meal happy__meal--pm">
+                <p class="happy__name">夜ごはん<svg viewBox="0 0 24 24" fill="none" stroke="#595452" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></p>
+                <p class="happy__foods">ささみ、黒豆、白米<br>ほか4品</p>
+              </div>
+              <span class="at happy__shadow"></span>
+              <img class="at happy__koma" src="../../assets/images/wanmory/koma.svg" alt="" width="64" height="64" loading="lazy">
+            </div>
+          </div>
+          </div>
+          <div class="feature">
+          <h4 class="feature__title">食材の編集　わが家の食材を追加する</h4>
+          <p>あらかじめ用意したリストに、普段使う食材を追加できます。ぶどうなど、犬が中毒を起こすおそれのある食材を選ぶと、追加する前に注意を表示します。</p>
+          <div class="screens" data-screens aria-label="食材の編集の画面">
+            <ul class="screens__list">
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/edit-1.webp" alt="ドッグフード、肉、魚介などのカテゴリごとに食材が並ぶ画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">食材を見る</p>
+                <p class="screens__note">カテゴリごとに並ぶ</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/edit-2.webp" alt="「ぶどう」と入力し、中毒の危険があるという注意が出ている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">食材を追加する</p>
+                <p class="screens__note">危険な食材は、追加する前に注意が出る</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/edit-3.webp" alt="それぞれの食材に×が付いた、整理するための画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">食材を整理する</p>
+                <p class="screens__note">消すのは×。長押しで、ほかのカテゴリに移せる</p>
+              </li>
+            </ul>
+          </div>
+          </div>
+          <div class="feature">
+          <h4 class="feature__title">サマリー　最近使っていない食材を確認</h4>
+          <p>食材の量を記録しないため、栄養が足りているかどうかは判断できません。サマリーでは、しばらく使っていない食材を先に表示します。次のごはんを考えるときに「最近、これを使っていないな」と気づけるようにしました。</p>
+          <div class="screens" data-screens aria-label="サマリーの画面">
+            <ul class="screens__list">
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/summary-1.webp" alt="この1週間で使っていない種類と、よく使った食材の回数が出ている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">偏りに気づく</p>
+                <p class="screens__note">まだ使っていない種類が、一番上に出る</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/summary-2.webp" alt="カレンダーの下に、選んだ日の朝と夜のごはんが出ている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">日ごとにふり返る</p>
+                <p class="screens__note">日付をタップすると、その日のごはんが出る</p>
+              </li>
+              <li class="screens__item">
+                <img src="../../assets/images/wanmory/summary-3.webp" alt="今の体重と、変化のグラフが出ている画面" width="405" height="878" loading="lazy">
+                <p class="screens__title">体重も見る</p>
+                <p class="screens__note">体重の変化を、グラフで追える</p>
+              </li>
+            </ul>
+          </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="next" aria-labelledby="next-title">
+          <h2 class="chapter__title" id="next-title">これから</h2>
+          <h3 class="chapter__lead">2027年1月中のリリースを目指す</h3>
+          <p>まずは、愛犬に手作りごはんを用意している家族に使ってもらいます。記録が続くか、操作に迷う場面はどこかを確かめながら改善していきます。</p>
+          <ul class="plan">
+            <li class="plan__item">
+              <p class="plan__date">2027年1月</p>
+              <p class="plan__title">リリース</p>
+              <p class="plan__note">手作りごはんを作る家族に向けてアプリを公開する。</p>
+            </li>
+            <li class="plan__item">
+              <p class="plan__date">リリース後</p>
+              <p class="plan__title">使い方を見ながら改善</p>
+              <p class="plan__note">記録が途切れた場面や、操作に迷った箇所を調べる。</p>
+            </li>
+            <li class="plan__item plan__item--sub">
+              <p class="plan__title">多言語化</p>
+              <p class="plan__note">日本語以外の言語にも対応する。</p>
+            </li>
+            <li class="plan__item plan__item--sub">
+              <p class="plan__title">血液検査の記録</p>
+              <p class="plan__note">血液検査の項目と数値を記録できるようにする。</p>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="case-footer site-footer">
+    <p class="site-footer__copy">©Reo Yoshioka 2026</p>
+    <a class="site-footer__github" href="https://github.com/reoyweb" target="_blank" rel="noopener"><img src="../../assets/images/common/github.svg" alt="GitHub（新しいタブで開きます）" width="24" height="24"></a>
+  </footer>
+</body>
+</html>
