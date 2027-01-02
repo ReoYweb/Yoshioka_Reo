@@ -2,6 +2,7 @@
 // data-reveal="rise": 見出し。下の線からせり上がる
 // data-reveal="up":   画像・文章・一覧。少しだけ下から、ふわっと上がる
 // data-reveal-after="セレクタ": そのセレクタのものが出たあとに出す
+// data-talk: 中の文章を、話しているように1文字ずつ出す（data-reveal の中に置く）
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("will-reveal")) return;
@@ -10,6 +11,7 @@
   const EACH = 80; // 同時に見えたものを、上から順にずらす間隔
   const NEXT = 900; // data-reveal-after で、前のものが出てから次を出すまでの間
   const AFTER_HERO = 1500; // FVのコピーが出そろうまで
+  const TALK = { wait: 500, each: 55, comma: 300, fade: 80 }; // 話し始めるまで / 1文字 / 「、」のあとの間 / 1文字が出る速さ
 
   // 動かした分だけ下を切り取ると、元の場所の下の線から出てくるように見える
   const FRAMES = {
@@ -23,9 +25,35 @@
     ],
   };
 
+  // 文字の場所は先に取ってあるので、話している途中で吹き出しの大きさや改行は変わらない
+  const talk = (element, delay) => {
+    const original = [...element.childNodes].map((node) => node.cloneNode(true));
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+
+    let time = delay + TALK.wait;
+    let last;
+    texts.forEach((text) => {
+      const letters = [...text.data].map((letter) => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        return span;
+      });
+      text.replaceWith(...letters);
+      letters.forEach((span) => {
+        last = span.animate({ opacity: [0, 1] }, { duration: TALK.fade, delay: time, fill: "backwards" });
+        time += TALK.each + (span.textContent === "、" ? TALK.comma : 0);
+      });
+    });
+    // 話し終えたら、元の文章に戻す
+    if (last) last.onfinish = () => element.replaceChildren(...original);
+  };
+
   const reveal = (element, delay) => {
     element.animate(FRAMES[element.dataset.reveal], { ...RISE, delay });
     element.removeAttribute("data-reveal");
+    element.querySelectorAll("[data-talk]").forEach((text) => talk(text, delay));
   };
 
   const observer = new IntersectionObserver(

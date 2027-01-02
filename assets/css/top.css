@@ -970,8 +970,42 @@ a.work:focus-visible .work__image img {
   line-height: 1;
 }
 
-.ending__title span {
+.ending__title > span {
   display: block;
+}
+
+/* 「o」の中の犬の顔。文字の大きさが変わってもずれないように、位置と大きさはemで指定する */
+.ending__o {
+  position: relative;
+}
+
+.ending__dog {
+  position: absolute;
+  top: 0.537em;
+  left: 50%;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: -0.15em;
+}
+
+/* ときどき、まばたきする */
+.ending__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+
+  97%,
+  98% {
+    transform: scaleY(0.1);
+  }
 }
 
 .ending .site-footer {
@@ -985,7 +1019,7 @@ a.work:focus-visible .work__image img {
     margin-left: -4px;
   }
 
-  .ending__title span {
+  .ending__title > span {
     display: inline;
   }
 
