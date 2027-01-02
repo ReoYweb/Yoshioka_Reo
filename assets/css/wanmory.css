@@ -1339,12 +1339,12 @@
 .case-footer {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 120px var(--gutter) 36px;
+  padding: 200px var(--gutter) 32px;
 }
 
 @media (min-width: 768px) {
   .case-footer {
-    padding-top: 160px;
+    padding-top: 280px;
     padding-bottom: 56px;
   }
 }
