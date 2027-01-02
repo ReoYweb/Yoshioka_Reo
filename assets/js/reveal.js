@@ -1,12 +1,14 @@
 // スクロールして見える位置に来たものを、FVと同じ速さでせり上げる（1回だけ）
 // data-reveal="rise": 見出し。下の線からせり上がる
 // data-reveal="up":   画像・文章・一覧。少しだけ下から、ふわっと上がる
+// data-reveal-after="セレクタ": そのセレクタのものが出たあとに出す
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains("will-reveal")) return;
 
   const RISE = { duration: 1100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" };
   const EACH = 80; // 同時に見えたものを、上から順にずらす間隔
+  const NEXT = 900; // data-reveal-after で、前のものが出てから次を出すまでの間
   const AFTER_HERO = 1500; // FVのコピーが出そろうまで
 
   // 動かした分だけ下を切り取ると、元の場所の下の線から出てくるように見える
@@ -39,6 +41,11 @@
           return;
         }
         observer.unobserve(target);
+        // このあとに出すものは、ここから見張り始める
+        document.querySelectorAll("[data-reveal-after]").forEach((next) => {
+          if (!target.matches(next.dataset.revealAfter)) return;
+          setTimeout(() => observer.observe(next), isIntersecting ? NEXT : 0);
+        });
       });
     },
     { rootMargin: "0px 0px -80px 0px" }
@@ -48,7 +55,7 @@
   const observe = () => {
     if (started) return;
     started = true;
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    document.querySelectorAll("[data-reveal]:not([data-reveal-after])").forEach((element) => observer.observe(element));
   };
 
   // 画面が縦に長いとMessageも最初から見えるので、FVのあとに出す。スクロールしたらすぐ始める
