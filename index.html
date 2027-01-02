@@ -104,59 +104,79 @@
                 <source media="(min-width: 768px)" srcset="assets/images/top/wanmory-pc.webp" width="2332" height="1320">
                 <img src="assets/images/top/wanmory-sp.webp" alt="ワンモリーのアプリアイコンと、はじめの画面、今日のごはんの画面" width="1368" height="944">
               </picture>
+              <span class="work__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M13 8l-4-4M13 8l-4 4"/></svg>
+              </span>
             </div>
             <h3 class="work__name" data-reveal="up">ワンモリー</h3>
             <p class="work__role" data-reveal="up">企画 / 情報設計 / デザインシステム / UXライティング</p>
           </a>
 
           <div class="uiux">
-            <div class="uiux__intro">
-              <h3 class="works__subtitle" data-reveal="rise">その他のUI/UXの仕事</h3>
-              <button class="movie" data-reveal="up" type="button" data-movie aria-pressed="false" aria-label="業務システムの画面を描いたイラストの動画を再生">
-                <video src="assets/video/business-system.mp4" poster="assets/images/top/business-system.webp" width="1118" height="660" muted loop playsinline preload="none" tabindex="-1"></video>
-              </button>
-              <div class="uiux__text">
-                <p data-reveal="up">改善の提案から、ワイヤーフレーム、デザインまで、業務システムの画面を担当。立場ごとの権限、項目の多い入力フォーム、申請や承認の流れなど、複雑な設計も可能です。</p>
-                <p data-reveal="up">デザインシステムの構築やコーディングの経験もあるため、実装を考慮した画面設計ができます。既存の画面への影響や実装上の懸念点などは早めに共有し、PdMやエンジニアと相談しながら仕様やデザインを詰めていくようにしています。</p>
-                <p data-reveal="up">ボタンやエラー文などの言葉を考える、UXライティングも提案可能です。</p>
+            <h3 class="works__subtitle" data-reveal="rise">その他のUI/UXの仕事</h3>
+            <div class="uiux__body">
+              <div class="uiux__intro">
+                <button class="movie" data-reveal="up" type="button" data-movie aria-pressed="false" aria-label="業務システムの画面を描いたイラストの動画を再生">
+                  <video src="assets/video/business-system.mp4" poster="assets/images/top/business-system.webp" width="1118" height="660" muted loop playsinline preload="none" tabindex="-1"></video>
+                </button>
+                <p class="uiux__text" data-reveal="up">立場ごとの権限や申請・承認の流れなど、業務システムの複雑な画面を、PdMやエンジニアと相談しながら設計してきました。</p>
               </div>
-            </div>
-            <ul class="services">
+              <ul class="services">
                 <li class="service" data-reveal="up">
-                  <img class="service__icon" src="assets/images/top/icon-hr.svg" alt="" width="64" height="64" loading="lazy">
-                  <div class="service__body">
-                    <h4 class="service__name">人事労務の業務システム</h4>
+                  <div class="service__head">
+                    <p class="service__year">2026</p>
+                    <h4 class="service__name"><button class="service__button" type="button" aria-expanded="true" aria-controls="service-hr">人事労務の業務システム</button></h4>
                     <p class="service__role">情報設計 / デザインシステム / UXライティング</p>
+                    <span class="service__icon" aria-hidden="true"></span>
                   </div>
-                  <p class="service__year">2026</p>
+                  <div class="service__panel" id="service-hr">
+                    <div class="service__clip">
+                      <p class="service__detail">仕様をもとに画面を設計し、利用者が迷いそうな操作については別の方法を提案しました。デザインシステムの整備にも参加し、ボタンのラベルやエラーメッセージなどのUXライティングを担当しました。</p>
+                    </div>
+                  </div>
                 </li>
                 <li class="service" data-reveal="up">
-                  <img class="service__icon" src="assets/images/top/icon-learning.svg" alt="" width="64" height="64" loading="lazy">
-                  <div class="service__body">
-                    <h4 class="service__name">オンライン学習サービス</h4>
-                    <p class="service__role">企画・提案 / デザイン / 実装</p>
+                  <div class="service__head">
+                    <p class="service__year">2025 – 2026</p>
+                    <h4 class="service__name"><button class="service__button" type="button" aria-expanded="false" aria-controls="service-learning">オンライン学習サービス</button></h4>
+                    <p class="service__role">上流工程 / デザイン / AIコーディング</p>
+                    <span class="service__icon" aria-hidden="true"></span>
                   </div>
-                  <p class="service__year">2025 – 2026</p>
+                  <div class="service__panel" id="service-learning">
+                    <div class="service__clip">
+                      <p class="service__detail">大まかな課題をもとに、画面で何をどう見せるかを検討する段階から参加しました。改善案の提案からデザイン、AIコーディングによる実装、不具合の修正まで担当しました。</p>
+                    </div>
+                  </div>
                 </li>
                 <li class="service" data-reveal="up">
-                  <img class="service__icon" src="assets/images/top/icon-stock.svg" alt="" width="64" height="64" loading="lazy">
-                  <div class="service__body">
-                    <h4 class="service__name">株式投資サービス</h4>
+                  <div class="service__head">
+                    <p class="service__year">2023 – 2025</p>
+                    <h4 class="service__name"><button class="service__button" type="button" aria-expanded="false" aria-controls="service-stock">株式投資サービス</button></h4>
                     <p class="service__role">デザイン / デザインシステム / 実装</p>
+                    <span class="service__icon" aria-hidden="true"></span>
                   </div>
-                  <p class="service__year">2023 – 2025</p>
+                  <div class="service__panel" id="service-stock">
+                    <div class="service__clip">
+                      <p class="service__detail">登録画面などの改善にあたり、デザインと実装を担当しました。デザインシステムは大部分を自分で制作し、運用にも携わりました。</p>
+                    </div>
+                  </div>
                 </li>
                 <li class="service" data-reveal="up">
-                  <img class="service__icon" src="assets/images/top/icon-recruit.svg" alt="" width="64" height="64" loading="lazy">
-                  <div class="service__body">
-                    <h4 class="service__name">ITエンジニアの求人サービスと、企業の採用管理画面</h4>
-                    <p class="service__role">企画・提案 / 情報設計 / デザインシステム</p>
+                  <div class="service__head">
+                    <p class="service__year">2021 – 2024</p>
+                    <h4 class="service__name"><button class="service__button" type="button" aria-expanded="false" aria-controls="service-recruit">ITエンジニアの求人サービスと、企業の採用管理画面</button></h4>
+                    <p class="service__role">上流工程 / 情報設計 / デザインシステム</p>
+                    <span class="service__icon" aria-hidden="true"></span>
                   </div>
-                  <p class="service__year">2021 – 2024</p>
+                  <div class="service__panel" id="service-recruit">
+                    <div class="service__clip">
+                      <p class="service__detail">求人サービスと採用管理画面の両方で、使いにくい箇所を洗い出し、改善案を提案しました。エンジニアと連携しながら、ワイヤーフレームの作成から画面デザインまで担当しました。</p>
+                    </div>
+                  </div>
                 </li>
-            </ul>
+              </ul>
+            </div>
           </div>
-
           <div class="web">
             <h3 class="works__subtitle" data-reveal="rise">Webデザインの仕事</h3>
             <div class="web__list">
@@ -208,10 +228,6 @@
             </div>
           </div>
           <div>
-            <div class="profile__text">
-              <p data-reveal="up">デザインの仕事を始めて、約10年。Webマーケティング会社で働いたあと、カナダのデザイン専門学校に1年留学し、帰国後はフリーランスとして活動しています。</p>
-              <p data-reveal="up">Webデザインから始めて、いまはUI/UXが中心です。情報の整理からワイヤーフレーム、UIデザイン、デザインシステムまで担当しています。</p>
-            </div>
             <div class="skills">
               <div class="skill" data-reveal="up">
                 <h3 class="skill__name">デザイン</h3>

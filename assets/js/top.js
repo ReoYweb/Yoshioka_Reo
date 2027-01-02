@@ -44,3 +44,12 @@ window.addEventListener("load", () => {
     if (reduceMotion.matches) stop();
   });
 })();
+
+// 「その他のUI/UXの仕事」の表。行を押すと詳細を開閉する（複数を同時に開ける）
+// 見た目の切り替えは、aria-expanded を見て top.css で行う
+document.querySelectorAll(".service__button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+  });
+});
