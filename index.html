@@ -32,6 +32,8 @@
       const toSection = location.hash !== "" && location.hash !== "#top";
       const isBack = nav && nav.type === "back_forward";
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // スクロールで出す部分を、最初は見えない状態にしておく（動きは reveal.js）
+      if (!reduce) root.classList.add("will-reveal");
       if (fromSite || toSection || isBack || reduce) return;
       root.classList.add("is-loading");
       // 何かの理由で動かなかったときに、画面が隠れたままにならないようにする
@@ -39,6 +41,7 @@
     })();
   </script>
   <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/reveal.js" defer onerror="document.documentElement.classList.remove('will-reveal')"></script>
   <script src="assets/js/top.js" defer></script>
 </head>
 <body id="top">
@@ -80,12 +83,12 @@
 
     <section class="section message" aria-labelledby="message-title">
       <div class="section__inner">
-        <h2 class="section__title" id="message-title">Message</h2>
+        <h2 class="section__title" data-reveal="rise" id="message-title">Message</h2>
         <div class="message__body">
-          <p class="message__lead">使う人の味方に。</p>
+          <p class="message__lead" data-reveal="rise">使う人の味方に。</p>
           <div class="message__text">
-            <p>人事労務、オンライン学習、株式投資、求人など、さまざまなサービスのUI/UXデザインに携わってきました。どんなサービスでも、使う人の立場から考えます。</p>
-            <p>言われた画面をつくるだけでなく、使う人が困りそうなところや、公開したあとに問題になりそうなところに気づいたら、代案と一緒に提案しています。また、FigmaプラグインやAI用のスキルを自作して共有するなど、チーム全体が仕事をしやすくなるような工夫も大切にしています。</p>
+            <p data-reveal="up">人事労務、オンライン学習、株式投資、求人など、さまざまなサービスのUI/UXデザインに携わってきました。どんなサービスでも、使う人の立場から考えます。</p>
+            <p data-reveal="up">言われた画面をつくるだけでなく、使う人が困りそうなところや、公開したあとに問題になりそうなところに気づいたら、代案と一緒に提案しています。また、FigmaプラグインやAI用のスキルを自作して共有するなど、チーム全体が仕事をしやすくなるような工夫も大切にしています。</p>
           </div>
         </div>
       </div>
@@ -93,33 +96,33 @@
 
     <section class="section works" id="works" aria-labelledby="works-title">
       <div class="section__inner">
-        <h2 class="section__title" id="works-title">Works</h2>
+        <h2 class="section__title" data-reveal="rise" id="works-title">Works</h2>
         <div class="works__list">
           <a class="work" href="works/wanmory/index.html">
-            <div class="work__image">
+            <div class="work__image" data-reveal="rise">
               <picture>
                 <source media="(min-width: 768px)" srcset="assets/images/top/wanmory-pc.webp" width="2332" height="1320">
                 <img src="assets/images/top/wanmory-sp.webp" alt="ワンモリーのアプリアイコンと、はじめの画面、今日のごはんの画面" width="1368" height="944">
               </picture>
             </div>
-            <h3 class="work__name">ワンモリー</h3>
-            <p class="work__role">企画 / 情報設計 / デザインシステム / UXライティング</p>
+            <h3 class="work__name" data-reveal="up">ワンモリー</h3>
+            <p class="work__role" data-reveal="up">企画 / 情報設計 / デザインシステム / UXライティング</p>
           </a>
 
           <div class="uiux">
             <div class="uiux__intro">
-              <h3 class="works__subtitle">その他のUI/UXの仕事</h3>
-              <button class="movie" type="button" data-movie aria-pressed="false" aria-label="業務システムの画面を描いたイラストの動画を再生">
+              <h3 class="works__subtitle" data-reveal="rise">その他のUI/UXの仕事</h3>
+              <button class="movie" data-reveal="rise" type="button" data-movie aria-pressed="false" aria-label="業務システムの画面を描いたイラストの動画を再生">
                 <video src="assets/video/business-system.mp4" poster="assets/images/top/business-system.webp" width="1118" height="660" muted loop playsinline preload="none" tabindex="-1"></video>
               </button>
               <div class="uiux__text">
-                <p>改善の提案から、ワイヤーフレーム、デザインまで、業務システムの画面を担当。立場ごとの権限、項目の多い入力フォーム、申請や承認の流れなど、複雑な設計も可能です。</p>
-                <p>デザインシステムの構築やコーディングの経験もあるため、実装を考慮した画面設計ができます。既存の画面への影響や実装上の懸念点などは早めに共有し、PdMやエンジニアと相談しながら仕様やデザインを詰めていくようにしています。</p>
-                <p>ボタンやエラー文などの言葉を考える、UXライティングも提案可能です。</p>
+                <p data-reveal="up">改善の提案から、ワイヤーフレーム、デザインまで、業務システムの画面を担当。立場ごとの権限、項目の多い入力フォーム、申請や承認の流れなど、複雑な設計も可能です。</p>
+                <p data-reveal="up">デザインシステムの構築やコーディングの経験もあるため、実装を考慮した画面設計ができます。既存の画面への影響や実装上の懸念点などは早めに共有し、PdMやエンジニアと相談しながら仕様やデザインを詰めていくようにしています。</p>
+                <p data-reveal="up">ボタンやエラー文などの言葉を考える、UXライティングも提案可能です。</p>
               </div>
             </div>
             <ul class="services">
-                <li class="service">
+                <li class="service" data-reveal="up">
                   <img class="service__icon" src="assets/images/top/icon-hr.svg" alt="" width="64" height="64" loading="lazy">
                   <div class="service__body">
                     <h4 class="service__name">人事労務の業務システム</h4>
@@ -127,7 +130,7 @@
                   </div>
                   <p class="service__year">2026</p>
                 </li>
-                <li class="service">
+                <li class="service" data-reveal="up">
                   <img class="service__icon" src="assets/images/top/icon-learning.svg" alt="" width="64" height="64" loading="lazy">
                   <div class="service__body">
                     <h4 class="service__name">オンライン学習サービス</h4>
@@ -135,7 +138,7 @@
                   </div>
                   <p class="service__year">2025 – 2026</p>
                 </li>
-                <li class="service">
+                <li class="service" data-reveal="up">
                   <img class="service__icon" src="assets/images/top/icon-stock.svg" alt="" width="64" height="64" loading="lazy">
                   <div class="service__body">
                     <h4 class="service__name">株式投資サービス</h4>
@@ -143,7 +146,7 @@
                   </div>
                   <p class="service__year">2023 – 2025</p>
                 </li>
-                <li class="service">
+                <li class="service" data-reveal="up">
                   <img class="service__icon" src="assets/images/top/icon-recruit.svg" alt="" width="64" height="64" loading="lazy">
                   <div class="service__body">
                     <h4 class="service__name">ITエンジニアの求人サービスと、企業の採用管理画面</h4>
@@ -155,17 +158,17 @@
           </div>
 
           <div class="web">
-            <h3 class="works__subtitle">Webデザインの仕事</h3>
+            <h3 class="works__subtitle" data-reveal="rise">Webデザインの仕事</h3>
             <div class="web__list">
               <div class="work">
-                <div class="work__image"><img src="assets/images/top/dc.webp" alt="DC株式会社のWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
-                <h4 class="work__name">DC株式会社</h4>
-                <p class="work__role">ディレクション / 情報設計 / デザイン</p>
+                <div class="work__image" data-reveal="rise"><img src="assets/images/top/dc.webp" alt="DC株式会社のWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
+                <h4 class="work__name" data-reveal="up">DC株式会社</h4>
+                <p class="work__role" data-reveal="up">ディレクション / 情報設計 / デザイン</p>
               </div>
               <div class="work">
-                <div class="work__image"><img src="assets/images/top/salon-plage.webp" alt="Salon PlageのWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
-                <h4 class="work__name">Salon Plage</h4>
-                <p class="work__role">ディレクション / デザイン / 実装</p>
+                <div class="work__image" data-reveal="rise"><img src="assets/images/top/salon-plage.webp" alt="Salon PlageのWebサイトを表示したノートパソコン" width="1118" height="771" loading="lazy"></div>
+                <h4 class="work__name" data-reveal="up">Salon Plage</h4>
+                <p class="work__role" data-reveal="up">ディレクション / デザイン / 実装</p>
               </div>
             </div>
           </div>
@@ -175,10 +178,10 @@
 
     <section class="section profile" aria-labelledby="profile-title">
       <div class="section__inner">
-        <h2 class="section__title" id="profile-title">Profile</h2>
+        <h2 class="section__title" data-reveal="rise" id="profile-title">Profile</h2>
         <div class="profile__body">
           <div>
-            <div class="person">
+            <div class="person" data-reveal="up">
               <img class="person__photo" src="assets/images/top/reo.webp" alt="吉岡怜央の写真" width="160" height="160" loading="lazy">
               <div>
                 <p class="person__name">吉岡 怜央</p>
@@ -186,7 +189,7 @@
               </div>
             </div>
             <div class="dogs">
-              <div class="person dog">
+              <div class="person dog" data-reveal="up">
                 <img class="person__photo" src="assets/images/top/koma.webp" alt="愛犬の狛の写真" width="160" height="160" loading="lazy">
                 <p class="dog__bubble">会議でたまに見切れてる</p>
                 <div>
@@ -194,7 +197,7 @@
                   <p class="person__role">ワンモリー モデル</p>
                 </div>
               </div>
-              <div class="person dog">
+              <div class="person dog" data-reveal="up">
                 <img class="person__photo" src="assets/images/top/tsuna.webp" alt="愛犬の綱の写真" width="160" height="160" loading="lazy">
                 <p class="dog__bubble">ふたりでコマツナ</p>
                 <div>
@@ -206,11 +209,11 @@
           </div>
           <div>
             <div class="profile__text">
-              <p>デザインの仕事を始めて、約10年。Webマーケティング会社で働いたあと、カナダのデザイン専門学校に1年留学し、帰国後はフリーランスとして活動しています。</p>
-              <p>Webデザインから始めて、いまはUI/UXが中心です。情報の整理からワイヤーフレーム、UIデザイン、デザインシステムまで担当しています。</p>
+              <p data-reveal="up">デザインの仕事を始めて、約10年。Webマーケティング会社で働いたあと、カナダのデザイン専門学校に1年留学し、帰国後はフリーランスとして活動しています。</p>
+              <p data-reveal="up">Webデザインから始めて、いまはUI/UXが中心です。情報の整理からワイヤーフレーム、UIデザイン、デザインシステムまで担当しています。</p>
             </div>
             <div class="skills">
-              <div class="skill">
+              <div class="skill" data-reveal="up">
                 <h3 class="skill__name">デザイン</h3>
                 <ul class="skill__tags">
                   <li>Figma</li>
@@ -219,7 +222,7 @@
                   <li>XD</li>
                 </ul>
               </div>
-              <div class="skill">
+              <div class="skill" data-reveal="up">
                 <h3 class="skill__name">コーディング</h3>
                 <ul class="skill__tags">
                   <li>HTML5</li>
@@ -230,7 +233,7 @@
                   <li>WordPress</li>
                 </ul>
               </div>
-              <div class="skill">
+              <div class="skill" data-reveal="up">
                 <h3 class="skill__name">AI</h3>
                 <ul class="skill__tags">
                   <li>Claude</li>
@@ -243,7 +246,7 @@
                   <li>Chrome MCP</li>
                 </ul>
               </div>
-              <div class="skill skill--hobby">
+              <div class="skill skill--hobby" data-reveal="up">
                 <h3 class="skill__name">趣味</h3>
                 <ul class="skill__tags">
                   <li>登山</li>
@@ -262,9 +265,9 @@
 
   <footer class="section ending">
     <div class="section__inner">
-      <h2 class="section__title">Thank you</h2>
-      <p class="ending__thanks"><span>最後まで見ていただき、</span><span>ありがとうございました。</span></p>
-      <p class="ending__note">掲載しているのは、これまでの仕事の一部です。</p>
+      <h2 class="section__title" data-reveal="rise">Thank you</h2>
+      <p class="ending__thanks" data-reveal="rise"><span>最後まで見ていただき、</span><span>ありがとうございました。</span></p>
+      <p class="ending__note" data-reveal="up">掲載しているのは、これまでの仕事の一部です。</p>
       <div class="site-footer">
         <p class="site-footer__copy">©Reo Yoshioka 2026</p>
         <a class="site-footer__github" href="https://github.com/reoyweb" target="_blank" rel="noopener"><img src="assets/images/common/github.svg" alt="GitHub（新しいタブで開きます）" width="24" height="24"></a>

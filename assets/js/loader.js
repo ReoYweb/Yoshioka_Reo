@@ -53,6 +53,7 @@
       .finished.then(() => {
         loader.remove();
         root.classList.remove("is-covered");
+        document.dispatchEvent(new Event("loader:done"));
       });
   };
 
